@@ -1,94 +1,94 @@
 {
  "empreendimento": "Sweet Village",
- "tabela": "Sweet Village Macaé 220x_15 Anuais_Black Friday",
+ "tabela": "Sweet Village Macaé 220x_15 Anuais_",
  "idtabela": 48,
- "tabela_curta": "Sweet Village Macaé 24x_Black Friday",
+ "tabela_curta": "Sweet Village Macaé 24x_",
  "idtabela_curta": 49,
- "atualizado_em": "2026-11-30T18:14-03:00",
+ "atualizado_em": "2026-12-02T05:48-03:00",
  "lotes": [
   {
    "quadra": "Quadra 01",
    "lote": "2",
    "area": 746.98,
-   "valor": 914303.52
+   "valor": 918303.52
   },
   {
    "quadra": "Quadra 01",
    "lote": "3",
    "area": 720.56,
-   "valor": 881965.44
+   "valor": 885965.44
   },
   {
    "quadra": "Quadra 01",
    "lote": "7",
    "area": 333.98,
-   "valor": 408791.52
+   "valor": 412791.52
   },
   {
    "quadra": "Quadra 01",
    "lote": "8",
    "area": 300.86,
-   "valor": 368252.64
+   "valor": 372252.64
   },
   {
    "quadra": "Quadra 01",
    "lote": "9",
    "area": 300.54,
-   "valor": 367860.96
+   "valor": 371860.96
   },
   {
    "quadra": "Quadra 02",
    "lote": "1",
    "area": 650.9,
-   "valor": 597526.2
+   "valor": 601526.2
   },
   {
    "quadra": "Quadra 02",
    "lote": "2",
    "area": 644.62,
-   "valor": 591761.16
+   "valor": 595761.16
   },
   {
    "quadra": "Quadra 02",
    "lote": "3",
    "area": 640.81,
-   "valor": 588263.58
+   "valor": 592263.58
   },
   {
    "quadra": "Quadra 02",
    "lote": "4",
    "area": 334.54,
-   "valor": 307107.72
+   "valor": 311107.72
   },
   {
    "quadra": "Quadra 02",
    "lote": "5",
    "area": 326.91,
-   "valor": 300103.38
+   "valor": 304103.38
   },
   {
    "quadra": "Quadra 02",
    "lote": "6",
    "area": 407.35,
-   "valor": 373947.3
+   "valor": 377947.3
   },
   {
    "quadra": "Quadra 02",
    "lote": "7",
    "area": 498.68,
-   "valor": 457788.24
+   "valor": 461788.24
   },
   {
    "quadra": "Quadra 02",
    "lote": "8",
    "area": 503.32,
-   "valor": 462047.76
+   "valor": 466047.76
   },
   {
    "quadra": "Quadra 03",
    "lote": "8",
    "area": 301.89,
-   "valor": 197874.4,
+   "valor": 201874.4,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -96,7 +96,7 @@
    "quadra": "Quadra 03",
    "lote": "9",
    "area": 300.63,
-   "valor": 197048.54,
+   "valor": 201048.54,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -104,7 +104,7 @@
    "quadra": "Quadra 03",
    "lote": "10",
    "area": 300.78,
-   "valor": 197146.85,
+   "valor": 201146.85,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -112,7 +112,7 @@
    "quadra": "Quadra 03",
    "lote": "11",
    "area": 302.36,
-   "valor": 190318.09,
+   "valor": 194318.09,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -120,7 +120,7 @@
    "quadra": "Quadra 03",
    "lote": "12",
    "area": 305.33,
-   "valor": 192187.52,
+   "valor": 196187.52,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -128,7 +128,7 @@
    "quadra": "Quadra 03",
    "lote": "13",
    "area": 306.27,
-   "valor": 185450.4,
+   "valor": 189450.4,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -136,7 +136,7 @@
    "quadra": "Quadra 03",
    "lote": "14",
    "area": 305.27,
-   "valor": 184844.89,
+   "valor": 188844.89,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -144,7 +144,7 @@
    "quadra": "Quadra 03",
    "lote": "15",
    "area": 306.14,
-   "valor": 185371.69,
+   "valor": 189371.69,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -152,7 +152,7 @@
    "quadra": "Quadra 03",
    "lote": "16",
    "area": 518.95,
-   "valor": 232163.7,
+   "valor": 236163.7,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -160,7 +160,7 @@
    "quadra": "Quadra 03",
    "lote": "17",
    "area": 586.76,
-   "valor": 262500.0,
+   "valor": 266500.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -168,7 +168,7 @@
    "quadra": "Quadra 03",
    "lote": "18",
    "area": 658.69,
-   "valor": 301532.47,
+   "valor": 305532.47,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -176,7 +176,7 @@
    "quadra": "Quadra 03",
    "lote": "19",
    "area": 618.12,
-   "valor": 305468.72,
+   "valor": 309468.72,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -184,7 +184,7 @@
    "quadra": "Quadra 03",
    "lote": "20",
    "area": 536.52,
-   "valor": 305891.08,
+   "valor": 309891.08,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -192,7 +192,7 @@
    "quadra": "Quadra 03",
    "lote": "21",
    "area": 447.65,
-   "valor": 265468.98,
+   "valor": 269468.98,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -200,7 +200,7 @@
    "quadra": "Quadra 03",
    "lote": "22",
    "area": 396.99,
-   "valor": 247817.04,
+   "valor": 251817.04,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -208,7 +208,7 @@
    "quadra": "Quadra 03",
    "lote": "23",
    "area": 372.81,
-   "valor": 232722.91,
+   "valor": 236722.91,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -216,7 +216,7 @@
    "quadra": "Quadra 03",
    "lote": "24",
    "area": 399.83,
-   "valor": 249589.88,
+   "valor": 253589.88,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -224,7 +224,7 @@
    "quadra": "Quadra 03",
    "lote": "25",
    "area": 511.39,
-   "valor": 319230.09,
+   "valor": 323230.09,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -232,7 +232,7 @@
    "quadra": "Quadra 03",
    "lote": "26",
    "area": 570.6,
-   "valor": 343387.08,
+   "valor": 347387.08,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -240,7 +240,7 @@
    "quadra": "Quadra 03",
    "lote": "27",
    "area": 627.03,
-   "valor": 364555.24,
+   "valor": 368555.24,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -248,7 +248,7 @@
    "quadra": "Quadra 03",
    "lote": "28",
    "area": 468.42,
-   "valor": 292406.5,
+   "valor": 296406.5,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -256,7 +256,7 @@
    "quadra": "Quadra 03",
    "lote": "29",
    "area": 406.05,
-   "valor": 244601.11,
+   "valor": 248601.11,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -264,7 +264,7 @@
    "quadra": "Quadra 03",
    "lote": "30",
    "area": 296.88,
-   "valor": 186868.74,
+   "valor": 190868.74,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -272,7 +272,7 @@
    "quadra": "Quadra 03",
    "lote": "31",
    "area": 303.64,
-   "valor": 191123.76,
+   "valor": 195123.76,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -280,7 +280,7 @@
    "quadra": "Quadra 03",
    "lote": "32",
    "area": 435.02,
-   "valor": 264013.64,
+   "valor": 268013.64,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -288,7 +288,7 @@
    "quadra": "Quadra 03",
    "lote": "33",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -296,7 +296,7 @@
    "quadra": "Quadra 03",
    "lote": "34",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -304,7 +304,7 @@
    "quadra": "Quadra 03",
    "lote": "35",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -312,7 +312,7 @@
    "quadra": "Quadra 03",
    "lote": "36",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -320,7 +320,7 @@
    "quadra": "Quadra 03",
    "lote": "37",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -328,7 +328,7 @@
    "quadra": "Quadra 03",
    "lote": "38",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -336,7 +336,7 @@
    "quadra": "Quadra 03",
    "lote": "39",
    "area": 420.0,
-   "valor": 254898.0,
+   "valor": 258898.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -344,241 +344,235 @@
    "quadra": "Quadra 04",
    "lote": "8",
    "area": 302.81,
-   "valor": 178990.0
+   "valor": 182990.0
   },
   {
    "quadra": "Quadra 04",
    "lote": "10",
    "area": 302.81,
-   "valor": 178990.0
-  },
-  {
-   "quadra": "Quadra 04",
-   "lote": "19",
-   "area": 326.05,
-   "valor": 181990.0
+   "valor": 182990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "6",
    "area": 360.54,
-   "valor": 218990.0
+   "valor": 222990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "9",
    "area": 301.87,
-   "valor": 169990.0
+   "valor": 173990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "10",
    "area": 301.87,
-   "valor": 167990.0
+   "valor": 171990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "11",
    "area": 301.87,
-   "valor": 164990.0
+   "valor": 168990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "19",
    "area": 311.26,
-   "valor": 183990.0
+   "valor": 187990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "20",
    "area": 311.26,
-   "valor": 183990.0
+   "valor": 187990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "22",
    "area": 311.26,
-   "valor": 173990.0
+   "valor": 177990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "23",
    "area": 311.26,
-   "valor": 173990.0
+   "valor": 177990.0
   },
   {
    "quadra": "Quadra 05",
    "lote": "24",
    "area": 311.26,
-   "valor": 179990.0
+   "valor": 183990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "3",
    "area": 300.0,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "4",
    "area": 300.0,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "5",
    "area": 300.0,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "6",
    "area": 300.0,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "7",
    "area": 300.0,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "9",
    "area": 300.0,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "11",
    "area": 380.87,
-   "valor": 203990.0
+   "valor": 207990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "12",
    "area": 369.27,
-   "valor": 202990.0
+   "valor": 206990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "13",
    "area": 342.05,
-   "valor": 187990.0
+   "valor": 191990.0
   },
   {
    "quadra": "Quadra 07",
    "lote": "29",
    "area": 540.97,
-   "valor": 276990.0
+   "valor": 280990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "1",
    "area": 303.86,
-   "valor": 172990.0
+   "valor": 176990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "3",
    "area": 297.83,
-   "valor": 166990.0
+   "valor": 170990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "4",
    "area": 300.09,
-   "valor": 168990.0
+   "valor": 172990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "5",
    "area": 300.45,
-   "valor": 158990.0
+   "valor": 162990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "6",
    "area": 305.74,
-   "valor": 161990.0
+   "valor": 165990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "7",
    "area": 304.63,
-   "valor": 160990.0
+   "valor": 164990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "8",
    "area": 305.45,
-   "valor": 165990.0
+   "valor": 169990.0
   },
   {
    "quadra": "Quadra 08",
    "lote": "9",
    "area": 302.27,
-   "valor": 164990.0
+   "valor": 168990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "43",
    "area": 300.71,
-   "valor": 187990.0
+   "valor": 191990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "44",
    "area": 300.62,
-   "valor": 187990.0
+   "valor": 191990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "45",
    "area": 300.53,
-   "valor": 187990.0
+   "valor": 191990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "46",
    "area": 300.42,
-   "valor": 187990.0
+   "valor": 191990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "47",
    "area": 298.6,
-   "valor": 177990.0
+   "valor": 181990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "48",
    "area": 296.71,
-   "valor": 177990.0
+   "valor": 181990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "49",
    "area": 294.83,
-   "valor": 177990.0
+   "valor": 181990.0
   },
   {
    "quadra": "Quadra 09",
    "lote": "50",
    "area": 292.09,
-   "valor": 182990.0
+   "valor": 186990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "1",
    "area": 609.12,
-   "valor": 224990.0
+   "valor": 228990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "2",
    "area": 209.84,
-   "valor": 172788.0,
+   "valor": 176788.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -586,7 +580,7 @@
    "quadra": "Quadra 10",
    "lote": "3",
    "area": 222.04,
-   "valor": 172788.0,
+   "valor": 176788.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -594,7 +588,7 @@
    "quadra": "Quadra 10",
    "lote": "4",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -602,7 +596,7 @@
    "quadra": "Quadra 10",
    "lote": "5",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -610,7 +604,7 @@
    "quadra": "Quadra 10",
    "lote": "6",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -618,7 +612,7 @@
    "quadra": "Quadra 10",
    "lote": "7",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -626,7 +620,7 @@
    "quadra": "Quadra 10",
    "lote": "8",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -634,7 +628,7 @@
    "quadra": "Quadra 10",
    "lote": "9",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -642,7 +636,7 @@
    "quadra": "Quadra 10",
    "lote": "10",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -650,7 +644,7 @@
    "quadra": "Quadra 10",
    "lote": "11",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -658,7 +652,7 @@
    "quadra": "Quadra 10",
    "lote": "12",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -666,7 +660,7 @@
    "quadra": "Quadra 10",
    "lote": "13",
    "area": 373.78,
-   "valor": 254388.0,
+   "valor": 258388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -674,7 +668,7 @@
    "quadra": "Quadra 10",
    "lote": "14",
    "area": 324.38,
-   "valor": 219300.0,
+   "valor": 223300.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -682,7 +676,7 @@
    "quadra": "Quadra 10",
    "lote": "17",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -690,7 +684,7 @@
    "quadra": "Quadra 10",
    "lote": "18",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -698,7 +692,7 @@
    "quadra": "Quadra 10",
    "lote": "19",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -706,7 +700,7 @@
    "quadra": "Quadra 10",
    "lote": "20",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -714,7 +708,7 @@
    "quadra": "Quadra 10",
    "lote": "21",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -722,7 +716,7 @@
    "quadra": "Quadra 10",
    "lote": "22",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -730,7 +724,7 @@
    "quadra": "Quadra 10",
    "lote": "23",
    "area": 300.0,
-   "valor": 203388.0,
+   "valor": 207388.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -738,7 +732,7 @@
    "quadra": "Quadra 10",
    "lote": "24",
    "area": 300.0,
-   "valor": 198390.0,
+   "valor": 202390.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -746,7 +740,7 @@
    "quadra": "Quadra 10",
    "lote": "25",
    "area": 300.0,
-   "valor": 198390.0,
+   "valor": 202390.0,
    "situacao": "Bloqueado",
    "motivo": "Lote Caucionado"
   },
@@ -754,43 +748,43 @@
    "quadra": "Quadra 10",
    "lote": "26",
    "area": 300.0,
-   "valor": 197990.0
+   "valor": 201990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "27",
    "area": 296.81,
-   "valor": 197990.0
+   "valor": 201990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "28",
    "area": 257.21,
-   "valor": 167990.0
+   "valor": 171990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "30",
    "area": 282.51,
-   "valor": 131990.0
+   "valor": 135990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "31",
    "area": 303.53,
-   "valor": 172990.0
+   "valor": 176990.0
   },
   {
    "quadra": "Quadra 10",
    "lote": "37",
    "area": 325.85,
-   "valor": 207990.0
+   "valor": 211990.0
   },
   {
    "quadra": "Quadra 11",
    "lote": "9",
    "area": 614.03,
-   "valor": 295990.0
+   "valor": 299990.0
   }
  ]
 }
