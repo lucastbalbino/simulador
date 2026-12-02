@@ -1,0 +1,1223 @@
+{
+ "atualizado_em": "2026-12-02T09:58-03:00",
+ "lotes": [
+  {
+   "quadra": "Quadra 03",
+   "lote": "1A",
+   "area": 350.51,
+   "data": "2025-09-30",
+   "valor": 178689.96
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "1B",
+   "area": 301.31,
+   "data": "2025-10-02",
+   "valor": 145927.45
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "2",
+   "area": 300.48,
+   "data": "2025-10-02",
+   "valor": 153184.7
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "4",
+   "area": 300.27,
+   "data": "2025-10-22",
+   "valor": 153077.65
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "5",
+   "area": 300.85,
+   "data": "2025-10-20",
+   "valor": 153373.33
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "6",
+   "area": 301.43,
+   "data": "2025-10-20",
+   "valor": 153669.01
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "7",
+   "area": 300.64,
+   "data": "2025-10-20",
+   "valor": 153266.27
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "40",
+   "area": 420.0,
+   "data": "2025-11-14",
+   "valor": 214115.8
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "41",
+   "area": 420.0,
+   "data": "2024-10-26",
+   "valor": 205800.0
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "42",
+   "area": 420.0,
+   "data": "2024-10-26",
+   "valor": 205800.0
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "43",
+   "area": 420.0,
+   "data": "2025-09-12",
+   "valor": 214114.32
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "44",
+   "area": 420.0,
+   "data": "2026-01-15",
+   "valor": 209915.5
+  },
+  {
+   "quadra": "Quadra 03",
+   "lote": "45",
+   "area": 488.84,
+   "data": "2026-10-26",
+   "valor": 293583.09
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "1",
+   "area": 269.29,
+   "data": "2024-10-21",
+   "valor": 172345.6
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "2",
+   "area": 302.81,
+   "data": "2024-10-21",
+   "valor": 174115.75
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "3",
+   "area": 302.81,
+   "data": "2026-06-10",
+   "valor": 186584.61
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "4",
+   "area": 302.81,
+   "data": "2024-10-23",
+   "valor": 174115.72
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "5",
+   "area": 302.81,
+   "data": "2024-10-24",
+   "valor": 160489.3
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "6",
+   "area": 302.81,
+   "data": "2024-10-25",
+   "valor": 160489.3
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "7",
+   "area": 302.81,
+   "data": "2024-10-25",
+   "valor": 160489.3
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "9",
+   "area": 302.81,
+   "data": "2025-05-23",
+   "valor": 166973.07
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "11",
+   "area": 302.81,
+   "data": "2025-10-20",
+   "valor": 166973.07
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "12",
+   "area": 302.81,
+   "data": "2026-09-18",
+   "valor": 170440.28
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "13",
+   "area": 302.81,
+   "data": "2026-01-30",
+   "valor": 167099.91
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "14",
+   "area": 302.81,
+   "data": "2024-10-28",
+   "valor": 160610.42
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "15",
+   "area": 302.81,
+   "data": "2024-10-26",
+   "valor": 157461.2
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "16",
+   "area": 302.81,
+   "data": "2026-11-23",
+   "valor": 164990.7
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "17",
+   "area": 302.81,
+   "data": "2026-04-14",
+   "valor": 168737.34
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "18",
+   "area": 302.81,
+   "data": "2024-10-26",
+   "valor": 160489.3
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "20",
+   "area": 362.76,
+   "data": "2025-11-10",
+   "valor": 217013.91
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "21",
+   "area": 302.64,
+   "data": "2024-10-21",
+   "valor": 166452.0
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "22",
+   "area": 300.67,
+   "data": "2024-10-21",
+   "valor": 165368.5
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "24",
+   "area": 307.65,
+   "data": "2025-11-10",
+   "valor": 184045.41
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "25",
+   "area": 312.47,
+   "data": "2026-03-02",
+   "valor": 181165.6
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "26",
+   "area": 313.85,
+   "data": "2024-10-21",
+   "valor": 172617.5
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "28",
+   "area": 313.9,
+   "data": "2024-10-23",
+   "valor": 166367.0
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "29",
+   "area": 313.83,
+   "data": "2025-04-28",
+   "valor": 169656.5
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "30",
+   "area": 313.85,
+   "data": "2024-10-26",
+   "valor": 172617.5
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "31",
+   "area": 313.86,
+   "data": "2024-10-26",
+   "valor": 172622.98
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "32",
+   "area": 313.88,
+   "data": "2024-11-27",
+   "valor": 176086.68
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "33",
+   "area": 313.91,
+   "data": "2026-06-23",
+   "valor": 181717.8
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "34",
+   "area": 313.94,
+   "data": "2024-10-27",
+   "valor": 176120.34
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "35",
+   "area": 313.98,
+   "data": "2024-10-27",
+   "valor": 176142.78
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "36",
+   "area": 313.88,
+   "data": "2024-10-26",
+   "valor": 180481.0
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "37",
+   "area": 309.79,
+   "data": "2024-10-21",
+   "valor": 178129.25
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "38",
+   "area": 300.71,
+   "data": "2024-10-21",
+   "valor": 172908.25
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "39",
+   "area": 217.35,
+   "data": "2024-10-22",
+   "valor": 150188.85
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "40",
+   "area": 217.41,
+   "data": "2025-04-05",
+   "valor": 153234.92
+  },
+  {
+   "quadra": "Quadra 04",
+   "lote": "41",
+   "area": 269.43,
+   "data": "2024-10-21",
+   "valor": 172435.2
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "1",
+   "area": 269.78,
+   "data": "2024-10-21",
+   "valor": 172119.64
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "2",
+   "area": 251.49,
+   "data": "2026-08-18",
+   "valor": 184725.1
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "3",
+   "area": 265.99,
+   "data": "2025-02-10",
+   "valor": 175537.44
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "4",
+   "area": 270.29,
+   "data": "2024-10-26",
+   "valor": 172174.73
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "5",
+   "area": 287.96,
+   "data": "2024-11-02",
+   "valor": 177700.12
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "7",
+   "area": 301.87,
+   "data": "2024-11-02",
+   "valor": 177046.76
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "8",
+   "area": 301.87,
+   "data": "2025-11-01",
+   "valor": 162000.0
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "12",
+   "area": 301.87,
+   "data": "2024-11-11",
+   "valor": 150000.0
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "14",
+   "area": 301.87,
+   "data": "2026-11-30",
+   "valor": 174990.4
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "15",
+   "area": 301.87,
+   "data": "2025-11-17",
+   "valor": 163312.94
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "16",
+   "area": 301.87,
+   "data": "2025-11-17",
+   "valor": 163312.94
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "17",
+   "area": 301.87,
+   "data": "2025-10-19",
+   "valor": 163314.08
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "18",
+   "area": 314.67,
+   "data": "2025-04-11",
+   "valor": 170110.6
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "25",
+   "area": 311.26,
+   "data": "2026-08-13",
+   "valor": 185304.48
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "26",
+   "area": 311.26,
+   "data": "2024-10-26",
+   "valor": 171193.0
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "27",
+   "area": 311.26,
+   "data": "2026-08-12",
+   "valor": 195626.7
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "28",
+   "area": 311.26,
+   "data": "2026-02-26",
+   "valor": 189928.92
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "1",
+   "area": 301.75,
+   "data": "2026-03-12",
+   "valor": 166514.0
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "2",
+   "area": 301.87,
+   "data": "2025-07-29",
+   "valor": 160314.08
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "3",
+   "area": 301.87,
+   "data": "2026-11-25",
+   "valor": 162998.16
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "4",
+   "area": 301.87,
+   "data": "2026-10-28",
+   "valor": 170078.0
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "5",
+   "area": 301.87,
+   "data": "2025-06-05",
+   "valor": 163314.08
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "6",
+   "area": 301.87,
+   "data": "2024-10-26",
+   "valor": 156972.4
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "7",
+   "area": 301.87,
+   "data": "2024-10-26",
+   "valor": 156972.4
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "8",
+   "area": 301.87,
+   "data": "2024-10-26",
+   "valor": 156972.4
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "9",
+   "area": 301.87,
+   "data": "2024-10-26",
+   "valor": 156972.4
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "10",
+   "area": 301.87,
+   "data": "2025-04-26",
+   "valor": 163190.92
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "11",
+   "area": 301.87,
+   "data": "2026-03-12",
+   "valor": 140100.18
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "12",
+   "area": 315.13,
+   "data": "2025-03-07",
+   "valor": 158434.13
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "13",
+   "area": 328.32,
+   "data": "2026-02-04",
+   "valor": 184660.22
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "14",
+   "area": 224.16,
+   "data": "2026-03-02",
+   "valor": 148132.8
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "15",
+   "area": 309.49,
+   "data": "2026-02-19",
+   "valor": 177096.58
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "16",
+   "area": 301.64,
+   "data": "2025-10-20",
+   "valor": 172604.44
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "17",
+   "area": 300.38,
+   "data": "2026-03-02",
+   "valor": 172322.1
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "18",
+   "area": 302.89,
+   "data": "2025-11-13",
+   "valor": 164157.26
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "19",
+   "area": 322.6,
+   "data": "2024-12-30",
+   "valor": 176454.22
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "20",
+   "area": 322.6,
+   "data": "2024-10-21",
+   "valor": 177430.0
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "21",
+   "area": 310.98,
+   "data": "2024-10-28",
+   "valor": 155500.0
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "22",
+   "area": 311.49,
+   "data": "2024-10-28",
+   "valor": 162000.0
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "23",
+   "area": 311.26,
+   "data": "2024-10-22",
+   "valor": 164967.8
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "24",
+   "area": 311.26,
+   "data": "2024-10-23",
+   "valor": 164967.8
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "25",
+   "area": 311.26,
+   "data": "2024-10-23",
+   "valor": 164967.8
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "26",
+   "area": 311.26,
+   "data": "2024-10-25",
+   "valor": 164967.8
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "27",
+   "area": 311.26,
+   "data": "2025-03-10",
+   "valor": 162999.96
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "28",
+   "area": 311.26,
+   "data": "2025-09-26",
+   "valor": 171632.5
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "29",
+   "area": 311.26,
+   "data": "2025-01-10",
+   "valor": 150000.0
+  },
+  {
+   "quadra": "Quadra 06",
+   "lote": "30",
+   "area": 311.26,
+   "data": "2024-10-21",
+   "valor": 164967.8
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "2",
+   "area": 267.93,
+   "data": "2026-01-27",
+   "valor": 150000.0
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "8",
+   "area": 300.0,
+   "data": "2024-10-21",
+   "valor": 165000.0
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "10",
+   "area": 330.28,
+   "data": "2025-06-23",
+   "valor": 185992.82
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "14",
+   "area": 314.83,
+   "data": "2026-07-27",
+   "valor": 173732.01
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "15",
+   "area": 314.88,
+   "data": "2026-07-24",
+   "valor": 173759.52
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "16",
+   "area": 305.94,
+   "data": "2025-04-15",
+   "valor": 162270.58
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "17",
+   "area": 300.36,
+   "data": "2026-10-17",
+   "valor": 167312.0
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "18",
+   "area": 300.7,
+   "data": "2025-04-14",
+   "valor": 159491.28
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "19",
+   "area": 303.07,
+   "data": "2024-10-23",
+   "valor": 166688.5
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "20",
+   "area": 303.07,
+   "data": "2024-10-26",
+   "valor": 166688.49
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "21",
+   "area": 300.21,
+   "data": "2024-10-26",
+   "valor": 165115.5
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "22",
+   "area": 341.56,
+   "data": "2024-10-21",
+   "valor": 187858.0
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "23",
+   "area": 335.45,
+   "data": "2025-10-20",
+   "valor": 171012.41
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "24",
+   "area": 331.88,
+   "data": "2024-10-26",
+   "valor": 175896.4
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "25",
+   "area": 341.6,
+   "data": "2024-11-02",
+   "valor": 184668.96
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "26",
+   "area": 351.39,
+   "data": "2024-11-08",
+   "valor": 189961.45
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "27",
+   "area": 349.33,
+   "data": "2024-10-26",
+   "valor": 185144.9
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "28",
+   "area": 355.36,
+   "data": "2024-10-26",
+   "valor": 188340.8
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "2",
+   "area": 295.23,
+   "data": "2025-09-10",
+   "valor": 168936.51
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "10",
+   "area": 301.1,
+   "data": "2025-09-06",
+   "valor": 162897.51
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "11",
+   "area": 301.79,
+   "data": "2026-03-04",
+   "valor": 163536.0
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "12",
+   "area": 302.91,
+   "data": "2026-07-27",
+   "valor": 161972.44
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "13",
+   "area": 305.2,
+   "data": "2025-03-11",
+   "valor": 152538.96
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "14",
+   "area": 304.43,
+   "data": "2025-04-15",
+   "valor": 152154.11
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "15",
+   "area": 301.94,
+   "data": "2024-11-29",
+   "valor": 150909.61
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "16",
+   "area": 304.0,
+   "data": "2024-11-09",
+   "valor": 151939.2
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "17",
+   "area": 302.9,
+   "data": "2025-05-04",
+   "valor": 151389.42
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "18",
+   "area": 300.44,
+   "data": "2024-10-27",
+   "valor": 150159.91
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "19",
+   "area": 302.23,
+   "data": "2024-10-28",
+   "valor": 148092.7
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "20",
+   "area": 302.45,
+   "data": "2024-10-26",
+   "valor": 148200.5
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "21",
+   "area": 302.42,
+   "data": "2026-02-19",
+   "valor": 148185.79
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "22",
+   "area": 301.9,
+   "data": "2024-11-25",
+   "valor": 150889.62
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "23",
+   "area": 301.59,
+   "data": "2024-10-26",
+   "valor": 147779.1
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "24",
+   "area": 301.74,
+   "data": "2024-10-26",
+   "valor": 147852.6
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "25",
+   "area": 301.81,
+   "data": "2026-08-27",
+   "valor": 170000.0
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "26",
+   "area": 302.16,
+   "data": "2025-04-27",
+   "valor": 160265.66
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "27",
+   "area": 302.51,
+   "data": "2025-11-08",
+   "valor": 163660.33
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "28",
+   "area": 301.31,
+   "data": "2025-10-17",
+   "valor": 163011.12
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "29",
+   "area": 300.34,
+   "data": "2025-02-13",
+   "valor": 159300.34
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "30",
+   "area": 317.03,
+   "data": "2025-01-21",
+   "valor": 168152.71
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "31",
+   "area": 316.79,
+   "data": "2024-10-21",
+   "valor": 164730.8
+  },
+  {
+   "quadra": "Quadra 08",
+   "lote": "32",
+   "area": 360.86,
+   "data": "2026-10-27",
+   "valor": 224119.75
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "30",
+   "area": 360.9,
+   "data": "2025-09-26",
+   "valor": 208480.74
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "31",
+   "area": 279.94,
+   "data": "2025-09-26",
+   "valor": 189600.0
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "33",
+   "area": 301.25,
+   "data": "2025-11-10",
+   "valor": 150000.0
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "34",
+   "area": 301.11,
+   "data": "2025-11-12",
+   "valor": 177873.3
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "35",
+   "area": 300.96,
+   "data": "2025-11-10",
+   "valor": 189600.0
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "36",
+   "area": 301.04,
+   "data": "2026-02-13",
+   "valor": 178224.0
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "37",
+   "area": 301.13,
+   "data": "2026-02-13",
+   "valor": 178224.0
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "38",
+   "area": 301.22,
+   "data": "2026-03-02",
+   "valor": 189600.0
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "39",
+   "area": 301.31,
+   "data": "2025-09-23",
+   "valor": 160554.41
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "40",
+   "area": 301.4,
+   "data": "2026-02-19",
+   "valor": 189599.46
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "41",
+   "area": 301.25,
+   "data": "2026-03-25",
+   "valor": 185703.96
+  },
+  {
+   "quadra": "Quadra 09",
+   "lote": "42",
+   "area": 300.81,
+   "data": "2026-03-25",
+   "valor": 189600.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "29",
+   "area": 1692.63,
+   "data": "2026-09-28",
+   "valor": 306000.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "32",
+   "area": 325.45,
+   "data": "2025-11-07",
+   "valor": 199400.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "33",
+   "area": 325.42,
+   "data": "2025-11-08",
+   "valor": 199400.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "34",
+   "area": 325.73,
+   "data": "2025-11-15",
+   "valor": 199400.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "35",
+   "area": 326.04,
+   "data": "2026-02-19",
+   "valor": 189430.12
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "36",
+   "area": 326.35,
+   "data": "2026-10-28",
+   "valor": 203390.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "38",
+   "area": 321.14,
+   "data": "2026-06-16",
+   "valor": 197900.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "39",
+   "area": 318.21,
+   "data": "2026-10-29",
+   "valor": 203387.6
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "40",
+   "area": 314.23,
+   "data": "2026-09-08",
+   "valor": 203388.8
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "41",
+   "area": 310.24,
+   "data": "2026-10-21",
+   "valor": 201888.78
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "42",
+   "area": 306.25,
+   "data": "2026-10-26",
+   "valor": 203388.4
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "43",
+   "area": 302.23,
+   "data": "2026-11-17",
+   "valor": 198390.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "44",
+   "area": 280.0,
+   "data": "2026-06-30",
+   "valor": 179400.0
+  },
+  {
+   "quadra": "Quadra 10",
+   "lote": "45",
+   "area": 251.69,
+   "data": "2026-02-19",
+   "valor": 158800.71
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "1",
+   "area": 298.07,
+   "data": "2026-02-19",
+   "valor": 214600.01
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "2",
+   "area": 303.28,
+   "data": "2026-04-08",
+   "valor": 199400.0
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "3",
+   "area": 292.66,
+   "data": "2026-03-11",
+   "valor": 199400.2
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "4",
+   "area": 286.64,
+   "data": "2025-12-10",
+   "valor": 199400.58
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "7",
+   "area": 297.63,
+   "data": "2025-11-09",
+   "valor": 199400.0
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "8",
+   "area": 273.57,
+   "data": "2025-11-09",
+   "valor": 189600.0
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "10",
+   "area": 339.97,
+   "data": "2026-03-24",
+   "valor": 215000.0
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "14",
+   "area": 390.42,
+   "data": "2026-04-15",
+   "valor": 218500.0
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "15",
+   "area": 389.12,
+   "data": "2026-10-23",
+   "valor": 234138.64
+  },
+  {
+   "quadra": "Quadra 11",
+   "lote": "16",
+   "area": 451.07,
+   "data": "2025-09-22",
+   "valor": 270936.3
+  }
+ ]
+}
