@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Lê os lotes do Sweet Village no CV CRM e gera data/lotes.json para o simulador.
+"""Lê os lotes do Sweet Village no CV CRM e gera data/lotes.json e data/vendidos.json para o simulador.
 
 Roda no GitHub Actions. O e-mail e o token ficam nos segredos do repositório
-(CVCRM_EMAIL e CVCRM_TOKEN) e nunca vão para o arquivo publicado. O arquivo
-gerado tem só quadra, lote, área e valor total dos lotes disponíveis, lidos da
+(CVCRM_EMAIL e CVCRM_TOKEN) e nunca vão para o arquivo publicado. data/lotes.json
+tem só quadra, lote, área e valor total dos lotes disponíveis, lidos da
 tabela de 220x aprovada e vigente, mais os lotes disponíveis que só aparecem na
 tabela de 24x (com o preço dela, que é o mesmo). Todos podem ser vendidos em qualquer plano.
+
+data/vendidos.json tem os lotes vendidos (reservas na situação "Vendida"), com só quadra,
+lote, área, data da venda e valor do contrato. As reservas trazem dados do cliente e do
+corretor, que nunca são gravados nem registrados: o repositório e o site são públicos.
 """
 import datetime as dt
 import json
@@ -17,6 +21,7 @@ import urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / 'data' / 'lotes.json'
+VENDIDOS = RAIZ / 'data' / 'vendidos.json'
 
 EMAIL = os.environ.get('CVCRM_EMAIL', '').strip()
 TOKEN = os.environ.get('CVCRM_TOKEN', '').strip()
@@ -75,6 +80,20 @@ def buscar(caminho):
     except urllib.error.URLError as e:
         aviso('error', 'Sem conexão com o CV CRM', f'{DOMINIO}.cvcrm.com.br: {e.reason}')
         sys.exit(1)
+
+
+def buscar_opcional(caminho):
+    """Como buscar, mas devolve None em vez de encerrar: a leitura dos vendidos não pode parar a dos lotes."""
+    base = os.environ.get('CVCRM_BASE_URL') or f'https://{DOMINIO}.cvcrm.com.br'
+    req = urllib.request.Request(f'{base}/api{caminho}', headers={'email': EMAIL, 'token': TOKEN, 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        aviso('warning', 'Vendidos não lidos', f'O CV respondeu {e.code} à leitura de reservas. A lista de vendidos publicada foi mantida.')
+    except (urllib.error.URLError, ValueError, TimeoutError) as e:
+        aviso('warning', 'Vendidos não lidos', f'Falha na leitura de reservas ({type(e).__name__}). A lista de vendidos publicada foi mantida.')
+    return None
 
 
 def normalizar(txt):
@@ -282,6 +301,8 @@ def main():
               'Cadastre os segredos CVCRM_EMAIL e CVCRM_TOKEN no repositório para o robô ler os lotes.')
         return
 
+    atualizar_vendidos()
+
     anterior = None
     if SAIDA.exists():
         try:
@@ -340,6 +361,112 @@ def main():
         'lotes': lotes,
     }, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'data/lotes.json atualizado com {len(lotes)} lotes.')
+
+
+def reservas_da_pagina(d):
+    """A lista de reservas de uma página, venha ela como lista, dentro de uma chave ou como objeto por id."""
+    if isinstance(d, list):
+        return [(None, r) for r in d]
+    if not isinstance(d, dict):
+        return []
+    for chave in ('reservas', 'dados', 'data', 'itens', 'registros', 'results'):
+        v = d.get(chave)
+        if isinstance(v, list):
+            return [(None, r) for r in v]
+        if isinstance(v, dict) and v and all(isinstance(x, dict) for x in v.values()):
+            return list(v.items())
+    if d and all(isinstance(x, dict) for x in d.values()):
+        return list(d.items())  # objeto com uma reserva por id
+    return []
+
+
+def texto(v):
+    if isinstance(v, dict):
+        for k in ('situacao', 'nome_situacao', 'nome', 'descricao', 'titulo', 'empreendimento'):
+            if isinstance(v.get(k), str):
+                return v[k]
+        return ''
+    return '' if v is None else str(v)
+
+
+POR_PAGINA = 500
+
+
+def atualizar_vendidos():
+    """Grava data/vendidos.json com os lotes vendidos do Sweet Village.
+
+    Lê /v1/comercial/reservas nas duas listas do CV (não integradas e integradas ao ERP) e conta
+    cada reserva uma vez. De cada reserva vendida usa só quadra, lote, área, data da venda e
+    valor do contrato (condicoes.valor_contrato). Nada do cliente nem do corretor é lido para
+    arquivo ou anotação, e as anotações (públicas) mostram só contagens.
+    Se a leitura falhar, o arquivo anterior fica.
+    """
+    vistas, vendidos, lidas, sem_valor = set(), {}, 0, 0
+    for extra in ('situacao=todas', 'situacao=todas&retornar_integradas=true'):
+        pagina = 1
+        while True:
+            d = buscar_opcional(f'/v1/comercial/reservas?{extra}&pagina={pagina}&registros_por_pagina={POR_PAGINA}')
+            if d is None:
+                return
+            itens = reservas_da_pagina(d)
+            for chave, r in itens:
+                if not isinstance(r, dict):
+                    continue
+                rid = str(r.get('idreserva') or chave or '')
+                if rid:
+                    if rid in vistas:
+                        continue
+                    vistas.add(rid)
+                lidas += 1
+                if not normalizar(texto(r.get('situacao'))).startswith('vendid'):
+                    continue
+                u = r.get('unidade') if isinstance(r.get('unidade'), dict) else {}
+                if str(u.get('idempreendimento_cv') or '') != ID_EMP and 'sweet village' not in normalizar(texto(u.get('empreendimento'))):
+                    continue
+                c = r.get('condicoes') if isinstance(r.get('condicoes'), dict) else {}
+                valor = round(numero(c.get('valor_contrato')), 2)
+                if valor <= 0:
+                    sem_valor += 1
+                lote = {
+                    'quadra': str(u.get('bloco') or '').strip().title(),
+                    'lote': str(u.get('unidade') or '').strip(),
+                    'area': round(numero(u.get('area_privativa')), 2),
+                    'data': str(r.get('data_venda') or r.get('data_contrato') or '')[:10],
+                    'valor': valor if valor > 0 else None,
+                }
+                if not lote['quadra'] or not lote['lote']:
+                    continue
+                k = (lote['quadra'], lote['lote'])
+                if k not in vendidos or lote['data'] > vendidos[k]['data']:
+                    vendidos[k] = lote
+            if len(itens) < POR_PAGINA:
+                break
+            pagina += 1
+    lotes = sorted(vendidos.values(), key=lambda l: (chave_natural(l['quadra']), chave_natural(l['lote'])))
+    por_ano = {}
+    for l in lotes:
+        por_ano[l['data'][:4] or 'sem data'] = por_ano.get(l['data'][:4] or 'sem data', 0) + 1
+    aviso('notice', 'Vendidos do Sweet Village',
+          f'Reservas lidas: {lidas}. Lotes vendidos: {len(lotes)}. Sem valor do contrato: {sem_valor}. '
+          f'Vendas por ano: {json.dumps(dict(sorted(por_ano.items())), ensure_ascii=False)}.')
+    if not lidas:
+        aviso('warning', 'Vendidos não lidos', 'O CV não trouxe reservas. A lista de vendidos publicada foi mantida.')
+        return
+    anterior = None
+    if VENDIDOS.exists():
+        try:
+            anterior = json.loads(VENDIDOS.read_text(encoding='utf-8'))
+        except (ValueError, OSError):
+            anterior = None
+    if anterior and anterior.get('lotes') == lotes:
+        print('Vendidos sem mudança desde a última leitura.')
+        return
+    VENDIDOS.parent.mkdir(exist_ok=True)
+    VENDIDOS.write_text(json.dumps({
+        'atualizado_em': dt.datetime.now(FUSO).isoformat(timespec='minutes'),
+        'lotes': lotes,
+    }, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'data/vendidos.json atualizado com {len(lotes)} lotes.')
 
 
 def chave_natural(s):

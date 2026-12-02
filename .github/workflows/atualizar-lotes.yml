@@ -46,12 +46,12 @@ jobs:
 
       - name: Publicar se algo mudou
         run: |
-          if [ -z "$(git status --porcelain -- data/lotes.json tabela-de-vendas.xlsx)" ]; then
+          if [ -z "$(git status --porcelain -- data/lotes.json data/vendidos.json tabela-de-vendas.xlsx)" ]; then
             echo "Nada para publicar."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lotes.json tabela-de-vendas.xlsx
+          git add data/lotes.json data/vendidos.json tabela-de-vendas.xlsx
           git commit -m "Atualiza lotes do Sweet Village a partir do CV"
           git push

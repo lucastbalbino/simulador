@@ -206,6 +206,11 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .tab:hover { background: var(--hover); }
 .tab[aria-current="page"] { background: var(--control-on); color: var(--on-navy); font-weight: 600; }
 .tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .tabs { width: 100%; }
+  .tab { flex: 1 1 auto; padding: 0 8px; font-size: 13.5px; }
+}
+@media (max-width: 340px) { .tab { padding: 0 5px; font-size: 12.5px; } }
 
 /* Tabela de vendas */
 .tv { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -243,6 +248,17 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .tv-empty { padding: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
 .tv-notes { display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 .tv-notes p:last-child { font-weight: 600; color: var(--ink-2); }
+/* Lotes vendidos: poucas colunas, então a tabela fica do tamanho do conteúdo */
+.vd-wrap { align-self: flex-start; max-width: 100%; }
+.vd-table { width: auto; min-width: 100%; }
+.vd-table td.d { text-align: center; }
+.vd-table th, .vd-table td { padding-left: 14px; padding-right: 14px; }
+.vd-table tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--paper-2); font-weight: 700; border-top: 2px solid var(--navy); border-bottom: 0; }
+.vd-table tfoot td.t { text-align: left; white-space: normal; }
+@media (max-width: 560px) {
+  .vd-table th, .vd-table td { padding-left: 7px; padding-right: 7px; }
+  .vd-table thead th { white-space: normal; line-height: 1.25; }
+}
 @page { size: A4 landscape; margin: 9mm; }
 @media print {
   body { background: #fff; color: #000; font-size: 10px; }
@@ -270,6 +286,9 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
   .tv-table thead th, .tv-table tbody tr:nth-child(even) td, .tv-table tbody tr.nq td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .tv-go { padding: 0; color: inherit; text-decoration: none; }
   .tv-notes { font-size: 8.5px; }
+  .vd-table { table-layout: auto; width: auto; min-width: 0; font-size: 10px; }
+  .vd-table tfoot td { position: static; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .vd-table tfoot { display: table-row-group; } /* o total só no fim, não em toda folha */
 }
 
 /* Barra de resultado no celular */
@@ -313,6 +332,7 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
     <nav class="tabs" aria-label="Seções">
       <a class="tab" id="tabSim" href="#simulador" aria-current="page">Simulador</a>
       <a class="tab" id="tabTab" href="#tabela">Tabela de vendas</a>
+      <a class="tab" id="tabVend" href="#vendidos">Vendidos</a>
     </nav>
   </header>
 
@@ -445,6 +465,29 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
       </table>
     </div>
     <div class="tv-notes" id="tvNotes"></div>
+  </section>
+
+  <section class="tv" id="vVendidos" hidden aria-labelledby="vdTitle">
+    <div class="tv-head">
+      <div>
+        <h1 class="tv-title" id="vdTitle">Lotes vendidos</h1>
+        <p class="tv-sub" id="vdSub"></p>
+      </div>
+      <div class="tv-actions">
+        <div class="input sel"><select id="vdQuadra" aria-label="Filtrar por quadra"><option value="">Todas as quadras</option></select></div>
+        <div class="input sel"><select id="vdOrdem" aria-label="Ordem da lista"><option value="data">Venda mais recente</option><option value="lote">Quadra e lote</option></select></div>
+        <button class="btn-sec" type="button" id="vdPrint" hidden>Imprimir</button>
+      </div>
+    </div>
+    <p class="tv-empty" id="vdEmpty">A lista aparece quando os lotes vendidos do CV carregarem.</p>
+    <div class="tv-wrap vd-wrap" id="vdWrap" hidden>
+      <table class="tv-table vd-table" id="vdTable" aria-describedby="vdSub">
+        <thead><tr><th scope="col" class="sticky q">Quadra</th><th scope="col" class="sticky">Lote</th><th scope="col">Data da venda</th><th scope="col">Valor do contrato</th><th scope="col">Área (m²)</th></tr></thead>
+        <tbody id="vdBody"></tbody>
+        <tfoot id="vdFoot"></tfoot>
+      </table>
+    </div>
+    <div class="tv-notes" id="vdNotes"></div>
   </section>
 </div>
 
@@ -1131,14 +1174,74 @@ if (hasViewer) {
 }
 $('tvPrint').addEventListener('click', function () { window.print(); });
 
-// Abas pelo endereço: #simulador ou #tabela
+/* Lotes vendidos: data/vendidos.json, gravado pelo robô (scripts/sync_cv.py) só com quadra, lote,
+   área, data da venda e valor do contrato. No artefato, a cópia publicada junto. */
+var VENDIDOS = null;
+function fmtData(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function carregarVendidos() {
+  if (!window.fetch) return;
+  fetch('data/vendidos.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !Array.isArray(d.lotes) || !d.lotes.length) return;
+    VENDIDOS = d;
+    var t = d.atualizado_em ? new Date(d.atualizado_em) : null;
+    var quando = t && !isNaN(t) ? ', lidos em ' + two(t.getDate()) + '/' + two(t.getMonth() + 1) + '/' + t.getFullYear() + ' às ' + two(t.getHours()) + ':' + two(t.getMinutes()) : '';
+    $('vdSub').textContent = 'Lotes na situação Vendida no CV' + quando + '. Valores em R$.';
+    var sel = $('vdQuadra'), quadras = [];
+    d.lotes.forEach(function (l) { if (quadras.indexOf(l.quadra) < 0) quadras.push(l.quadra); });
+    quadras.sort(ordenar);
+    sel.length = 1;
+    quadras.forEach(function (q) { sel.add(new Option(q, q)); });
+    $('vdNotes').innerHTML = '';
+    ['Valor do contrato como está na reserva vendida no CV, sem correção posterior. Lotes com distrato saem da lista.']
+      .forEach(function (n) { var p = document.createElement('p'); p.textContent = n; $('vdNotes').appendChild(p); });
+    $('vdEmpty').hidden = true; $('vdWrap').hidden = false;
+    desenharVendidos();
+  }).catch(function () {});
+}
+function desenharVendidos() {
+  if (!VENDIDOS) return;
+  var q = $('vdQuadra').value, porData = $('vdOrdem').value === 'data';
+  var porLote = function (a, b) { return ordenar(a.quadra, b.quadra) || ordenar(a.lote, b.lote); };
+  var ls = VENDIDOS.lotes.filter(function (l) { return !q || l.quadra === q; });
+  ls.sort(porData ? function (a, b) { return String(b.data || '').localeCompare(String(a.data || '')) || porLote(a, b); } : porLote);
+  var body = $('vdBody'), qAnt = null, area = 0, soma = 0;
+  body.innerHTML = '';
+  ls.forEach(function (l) {
+    var tr = body.insertRow();
+    if (!porData && qAnt !== null && l.quadra !== qAnt) tr.className = 'nq';
+    qAnt = l.quadra;
+    var td = function (text, cls) { var c = tr.insertCell(); c.textContent = text; if (cls) c.className = cls; return c; };
+    td(String(l.quadra).replace(/^\s*quadra\s*/i, ''), 'q sticky');
+    td(l.lote, 'l sticky');
+    td(fmtData(l.data), 'd');
+    td(l.valor > 0 ? fmtMoneyInput(l.valor) : '');
+    td(l.area > 0 ? fmtArea(l.area).replace(' m²', '') : '');
+    if (l.area > 0) area += l.area;
+    if (l.valor > 0) soma += l.valor;
+  });
+  var foot = $('vdFoot');
+  foot.innerHTML = '';
+  var tr = foot.insertRow();
+  var td = function (text, cls, cs) { var c = tr.insertCell(); c.textContent = text; if (cls) c.className = cls; if (cs) c.colSpan = cs; return c; };
+  td('Total: ' + ls.length + (ls.length === 1 ? ' lote' : ' lotes'), 't', 2);
+  td('');
+  td(fmtMoneyInput(round2(soma)));
+  td(area > 0 ? fmtArea(round2(area)).replace(' m²', '') : '');
+}
+$('vdQuadra').addEventListener('change', desenharVendidos);
+$('vdOrdem').addEventListener('change', desenharVendidos);
+if (!hasViewer) $('vdPrint').hidden = false;
+$('vdPrint').addEventListener('click', function () { window.print(); });
+
+// Abas pelo endereço: #simulador, #tabela ou #vendidos
 function mostrarVista() {
-  vista = location.hash === '#tabela' ? 'tabela' : 'simulador';
+  vista = location.hash === '#tabela' ? 'tabela' : location.hash === '#vendidos' ? 'vendidos' : 'simulador';
   $('layout').hidden = vista !== 'simulador';
   $('vTabela').hidden = vista !== 'tabela';
-  $('tabSim').toggleAttribute('aria-current', vista === 'simulador');
-  $('tabTab').toggleAttribute('aria-current', vista === 'tabela');
-  if (vista === 'simulador') $('tabSim').setAttribute('aria-current', 'page'); else $('tabTab').setAttribute('aria-current', 'page');
+  $('vVendidos').hidden = vista !== 'vendidos';
+  [['tabSim', 'simulador'], ['tabTab', 'tabela'], ['tabVend', 'vendidos']].forEach(function (t) {
+    if (t[1] === vista) $(t[0]).setAttribute('aria-current', 'page'); else $(t[0]).removeAttribute('aria-current');
+  });
   window.scrollTo(0, 0);
   syncMini();
 }
@@ -1146,6 +1249,7 @@ window.addEventListener('hashchange', mostrarVista);
 
 render();
 carregarLotes();
+carregarVendidos();
 mostrarVista();
 </script>
 
