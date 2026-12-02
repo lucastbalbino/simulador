@@ -257,6 +257,11 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .vd-table tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--paper-2); font-weight: 700; border-top: 2px solid var(--navy); border-bottom: 0; }
 .vd-table tfoot td.t { text-align: left; white-space: normal; }
 .vd-chart { position: relative; padding: 14px 16px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.vd-chart-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.vd-per { width: 270px; height: 36px; }
+.vd-per label { font-size: 13px; }
+.vd-svg .bar.parcial { fill-opacity: 0.45; }
+.vd-svg .bar, .vd-svg text, .vd-svg line { pointer-events: none; } /* o toque vai para a faixa inteira do período */
 .vd-chart-t { margin: 0; font: 700 15px/1.3 var(--f-body); color: var(--ink); }
 .vd-chart-s { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
 .vd-plot { position: relative; margin-top: 10px; }
@@ -313,7 +318,7 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
   .vd-table tfoot td { position: static; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .vd-table tfoot { display: table-row-group; } /* o total só no fim, não em toda folha */
   .vd-chart { border: 0; padding: 0; break-inside: avoid; }
-  .vd-meses, .vd-tip { display: none !important; }
+  .vd-meses, .vd-tip, .vd-per { display: none !important; }
 }
 
 /* Barra de resultado no celular */
@@ -506,15 +511,25 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
     </div>
     <p class="tv-empty" id="vdEmpty">A lista aparece quando os lotes vendidos do CV carregarem.</p>
     <div class="vd-chart" id="vdChart" hidden>
-      <h2 class="vd-chart-t">Vendas por mês</h2>
-      <p class="vd-chart-s" id="vdChartSub"></p>
+      <div class="vd-chart-h">
+        <div>
+          <h2 class="vd-chart-t" id="vdChartT">Vendas por mês</h2>
+          <p class="vd-chart-s" id="vdChartSub"></p>
+        </div>
+        <div class="seg vd-per" role="radiogroup" aria-label="Agrupar as vendas por">
+          <input type="radio" name="vdPer" id="vdPerMes" value="mes" checked><label for="vdPerMes">Mês</label>
+          <input type="radio" name="vdPer" id="vdPerTri" value="tri"><label for="vdPerTri">Trimestre</label>
+          <input type="radio" name="vdPer" id="vdPerAno" value="ano"><label for="vdPerAno">Ano</label>
+        </div>
+      </div>
       <div class="vd-plot" id="vdPlot">
         <svg class="vd-svg" id="vdSvg" role="img" aria-labelledby="vdChartSub"></svg>
         <div class="vd-tip" id="vdTip" hidden></div>
       </div>
+      <p class="vd-chart-s" id="vdChartNote" hidden></p>
       <details class="vd-meses">
-        <summary>Ver os números por mês</summary>
-        <table><thead><tr><th scope="col">Mês</th><th scope="col">Lotes</th><th scope="col">Valor dos contratos (R$)</th></tr></thead><tbody id="vdMesesBody"></tbody></table>
+        <summary id="vdMesesSum">Ver os números por mês</summary>
+        <table><thead><tr><th scope="col" id="vdMesesCol">Mês</th><th scope="col">Lotes</th><th scope="col">Valor dos contratos (R$)</th></tr></thead><tbody id="vdMesesBody"></tbody></table>
       </details>
     </div>
     <div class="tv-wrap vd-wrap" id="vdWrap" hidden>
@@ -1267,32 +1282,47 @@ function desenharVendidos() {
   desenharMeses();
 }
 
-/* Gráfico de vendas por mês: uma barra por mês com o número de lotes, pela data da venda.
-   Segue o filtro de quadra. Os meses vão do primeiro mês com venda até o último mês fechado
-   (ou o mês da leitura, se ele já tiver venda). */
+/* Gráfico de vendas por mês, trimestre ou ano: uma barra por período com o número de lotes,
+   pela data da venda. Segue o filtro de quadra. Por mês, vai até o último mês fechado (ou o mês
+   da leitura, se ele já tiver venda); por trimestre e por ano, até o período da leitura, que
+   aparece mais claro por estar em andamento. */
 var MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 var MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-function mesesVendidos() {
-  var todos = VENDIDOS.lotes.map(function (l) { return String(l.data || '').slice(0, 7); }).filter(function (m) { return /^\d{4}-\d{2}$/.test(m); }).sort();
-  if (!todos.length) return null;
+var PERIODOS = {
+  mes: { nome: 'mês', col: 'Mês', rotulo: 44 },
+  tri: { nome: 'trimestre', col: 'Trimestre', rotulo: 62 },
+  ano: { nome: 'ano', col: 'Ano', rotulo: 40 }
+};
+function periodoVendidos() { var r = document.querySelector('input[name="vdPer"]:checked'); return r && PERIODOS[r.value] ? r.value : 'mes'; }
+function chavePeriodo(per, a, m) { return per === 'ano' ? String(a) : per === 'tri' ? a + '-T' + Math.ceil(m / 3) : a + '-' + two(m); }
+function nomePeriodo(x, per, curto) {
+  if (per === 'ano') return String(x.a);
+  if (per === 'tri') return curto ? x.tri + 'º tri/' + String(x.a).slice(2) : x.tri + 'º trimestre de ' + x.a;
+  return curto ? MESES_CURTOS[x.m - 1] + '/' + String(x.a).slice(2) : MESES_LONGOS[x.m - 1] + ' de ' + x.a;
+}
+function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+function vendasPorPeriodo(per) {
+  var datas = VENDIDOS.lotes.map(function (l) { return String(l.data || '').slice(0, 7); }).filter(function (m) { return /^\d{4}-\d{2}$/.test(m); }).sort();
+  if (!datas.length) return null;
   var t = VENDIDOS.atualizado_em ? new Date(VENDIDOS.atualizado_em) : new Date();
   if (isNaN(t)) t = new Date();
-  var atual = t.getFullYear() + '-' + two(t.getMonth() + 1);
-  var fim = todos[todos.length - 1] >= atual ? atual : (function () { var d = new Date(t.getFullYear(), t.getMonth() - 1, 1); return d.getFullYear() + '-' + two(d.getMonth() + 1); })();
-  var q = $('vdQuadra').value, meses = [], a = +todos[0].slice(0, 4), m = +todos[0].slice(5, 7);
-  while (true) {
-    var k = a + '-' + two(m);
-    meses.push({ k: k, a: a, m: m, n: 0, v: 0, parcial: k === atual });
-    if (k >= fim) break;
+  var aT = t.getFullYear(), mT = t.getMonth() + 1, fimA = aT, fimM = mT;
+  if (per === 'mes' && datas[datas.length - 1] < aT + '-' + two(mT)) { fimM = mT - 1; if (!fimM) { fimM = 12; fimA = aT - 1; } }
+  var atual = chavePeriodo(per, aT, mT), q = $('vdQuadra').value, lista = [], idx = {};
+  var a = +datas[0].slice(0, 4), m = +datas[0].slice(5, 7);
+  while (a < fimA || (a === fimA && m <= fimM)) {
+    var k = chavePeriodo(per, a, m);
+    if (idx[k] === undefined) { idx[k] = lista.length; lista.push({ k: k, a: a, m: m, tri: Math.ceil(m / 3), n: 0, v: 0, parcial: k === atual }); }
     m++; if (m > 12) { m = 1; a++; }
   }
-  var idx = {}; meses.forEach(function (x, i) { idx[x.k] = i; });
   VENDIDOS.lotes.forEach(function (l) {
-    var i = idx[String(l.data || '').slice(0, 7)];
-    if (i === undefined || (q && l.quadra !== q)) return;
-    meses[i].n++; if (l.valor > 0) meses[i].v += l.valor;
+    var d = String(l.data || '');
+    if (!/^\d{4}-\d{2}/.test(d) || (q && l.quadra !== q)) return;
+    var i = idx[chavePeriodo(per, +d.slice(0, 4), +d.slice(5, 7))];
+    if (i === undefined) return;
+    lista[i].n++; if (l.valor > 0) lista[i].v += l.valor;
   });
-  return { meses: meses, quando: two(t.getDate()) + '/' + two(t.getMonth() + 1) };
+  return { lista: lista, quando: two(t.getDate()) + '/' + two(t.getMonth() + 1) };
 }
 function passoEixo(max) {
   var passos = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
@@ -1300,20 +1330,27 @@ function passoEixo(max) {
   return Math.ceil(max / 4);
 }
 function desenharMeses() {
-  var dados = mesesVendidos(), svg = $('vdSvg'), NS = 'http://www.w3.org/2000/svg';
+  var per = periodoVendidos(), P = PERIODOS[per];
+  var dados = vendasPorPeriodo(per), svg = $('vdSvg'), NS = 'http://www.w3.org/2000/svg';
   if (!dados) { $('vdChart').hidden = true; return; }
-  var meses = dados.meses, q = $('vdQuadra').value;
-  var total = meses.reduce(function (s, x) { return s + x.n; }, 0);
-  var nomeMes = function (x) { return MESES_LONGOS[x.m - 1] + ' de ' + x.a; };
-  var curto = function (x) { return MESES_CURTOS[x.m - 1] + '/' + String(x.a).slice(2); };
-  $('vdChartSub').textContent = 'Lotes vendidos em cada mês, pela data da venda' + (q ? ', na ' + q : '') +
-    ', desde ' + nomeMes(meses[0]) + '. Total de ' + total + (total === 1 ? ' lote.' : ' lotes.');
+  var lista = dados.lista, q = $('vdQuadra').value;
+  var total = lista.reduce(function (s, x) { return s + x.n; }, 0);
+  var longo = function (x) { return maiuscula(nomePeriodo(x, per)) + (x.parcial ? ' (até ' + dados.quando + ')' : ''); };
+  var desde = per === 'tri' ? 'o ' + nomePeriodo(lista[0], per) : nomePeriodo(lista[0], per);
+  $('vdChartT').textContent = 'Vendas por ' + P.nome;
+  $('vdChartSub').textContent = 'Lotes vendidos em cada ' + P.nome + ', pela data da venda' + (q ? ', na ' + q : '') +
+    ', desde ' + desde + '. Total de ' + total + (total === 1 ? ' lote.' : ' lotes.');
+  var parcial = lista.filter(function (x) { return x.parcial; })[0];
+  $('vdChartNote').hidden = !parcial;
+  if (parcial) $('vdChartNote').textContent = 'A barra mais clara é ' + (per === 'mes' ? 'o mês' : per === 'tri' ? 'o trimestre' : 'o ano') + ' em andamento, com as vendas até ' + dados.quando + '.';
 
-  // Tabela com os números de cada mês, do mais recente ao mais antigo
+  // Tabela com os números de cada período, do mais recente ao mais antigo
+  $('vdMesesSum').textContent = 'Ver os números por ' + P.nome;
+  $('vdMesesCol').textContent = P.col;
   var tb = $('vdMesesBody'); tb.innerHTML = '';
-  meses.slice().reverse().forEach(function (x) {
+  lista.slice().reverse().forEach(function (x) {
     var tr = tb.insertRow();
-    tr.insertCell().textContent = MESES_LONGOS[x.m - 1].charAt(0).toUpperCase() + MESES_LONGOS[x.m - 1].slice(1) + ' de ' + x.a + (x.parcial ? ' (até ' + dados.quando + ')' : '');
+    tr.insertCell().textContent = longo(x);
     tr.insertCell().textContent = x.n;
     tr.insertCell().textContent = x.n ? fmtMoneyInput(round2(x.v)) : '';
   });
@@ -1324,43 +1361,45 @@ function desenharMeses() {
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svg.innerHTML = '';
   var el = function (tag, at, pai) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); (pai || svg).appendChild(e); return e; };
-  var max = Math.max(1, Math.max.apply(null, meses.map(function (x) { return x.n; })));
+  var max = Math.max(1, Math.max.apply(null, lista.map(function (x) { return x.n; })));
   var passo = passoEixo(max), topoEixo = Math.ceil(max / passo) * passo;
   var y = function (v) { return topo + ph - v / topoEixo * ph; };
   for (var v = 0; v <= topoEixo; v += passo) {
     if (v > 0) el('line', { x1: esq, x2: W - dir, y1: y(v), y2: y(v), 'class': 'grid' });
     var tx = el('text', { x: esq - 6, y: y(v) + 4, 'text-anchor': 'end' }); tx.textContent = v;
   }
-  var slot = pw / meses.length, bw = Math.max(2, Math.min(24, slot - 2));
-  // Rótulos do eixo x alinhados ao calendário: todo mês, ou a cada 2, 3, 4, 6 ou 12 meses
-  var cada = [1, 2, 3, 4, 6, 12].filter(function (k) { return slot * k >= 44; })[0] || 12;
-  var pico = meses.reduce(function (b, x, i) { return x.n > meses[b].n ? i : b; }, 0);
+  var slot = pw / lista.length, bw = Math.max(2, Math.min(24, slot - 2));
+  // Rótulos do eixo x alinhados ao calendário (janeiro, 1º trimestre, anos redondos) quando não cabem todos
+  var passos = per === 'mes' ? [1, 2, 3, 4, 6, 12] : per === 'tri' ? [1, 2, 4] : [1, 2, 5, 10];
+  var cada = passos.filter(function (k) { return slot * k >= P.rotulo; })[0] || passos[passos.length - 1];
+  var posCal = function (x) { return per === 'mes' ? x.m - 1 : per === 'tri' ? x.tri - 1 : x.a; };
+  // Valores sobre as barras: por mês só o maior; por trimestre e por ano, todos (são poucas barras)
+  var pico = lista.reduce(function (b, x, i) { return x.n > lista[b].n ? i : b; }, 0);
+  var rotular = function (x, i) { return x.n > 0 && (per === 'mes' ? i === pico : true); };
   var hits = [];
-  meses.forEach(function (x, i) {
+  lista.forEach(function (x, i) {
     var cx = esq + slot * i + slot / 2;
     var hit = el('rect', { x: esq + slot * i, y: topo, width: slot, height: ph, 'class': 'hit' });
     hits.push(hit);
     if (x.n > 0) {
       var h = Math.max(1, ph - (y(x.n) - topo)), r = Math.min(4, h, bw / 2), x0 = cx - bw / 2, y0 = topo + ph - h, yb = topo + ph;
-      el('path', { 'class': 'bar', d: 'M' + x0 + ',' + yb + 'V' + (y0 + r) + 'Q' + x0 + ',' + y0 + ' ' + (x0 + r) + ',' + y0 +
+      el('path', { 'class': 'bar' + (x.parcial ? ' parcial' : ''), d: 'M' + x0 + ',' + yb + 'V' + (y0 + r) + 'Q' + x0 + ',' + y0 + ' ' + (x0 + r) + ',' + y0 +
         'H' + (x0 + bw - r) + 'Q' + (x0 + bw) + ',' + y0 + ' ' + (x0 + bw) + ',' + (y0 + r) + 'V' + yb + 'Z' });
     }
-    if ((x.m - 1) % cada === 0) { var t = el('text', { x: cx, y: H - 6, 'text-anchor': 'middle' }); t.textContent = curto(x); }
+    if (posCal(x) % cada === 0) { var t = el('text', { x: cx, y: H - 6, 'text-anchor': 'middle' }); t.textContent = nomePeriodo(x, per, true); }
+    if (rotular(x, i)) { var lv = el('text', { x: cx, y: y(x.n) - 5, 'text-anchor': 'middle', 'class': 'val' }); lv.textContent = x.n; }
     hit.addEventListener('pointerenter', function () { mostrarDica(i); });
     hit.addEventListener('pointerdown', function () { mostrarDica(i); });
   });
-  if (meses[pico].n > 0) {
-    var lv = el('text', { x: esq + slot * pico + slot / 2, y: y(meses[pico].n) - 5, 'text-anchor': 'middle', 'class': 'val' });
-    lv.textContent = meses[pico].n;
-  }
   el('line', { x1: esq, x2: W - dir, y1: topo + ph, y2: topo + ph, 'class': 'base' });
 
   var tip = $('vdTip');
+  tip.hidden = true;
   function mostrarDica(i) {
-    var x = meses[i];
+    var x = lista[i];
     hits.forEach(function (hh, j) { hh.classList.toggle('on', j === i); });
     tip.innerHTML = '';
-    var b = document.createElement('b'); b.textContent = MESES_LONGOS[x.m - 1].charAt(0).toUpperCase() + MESES_LONGOS[x.m - 1].slice(1) + ' de ' + x.a + (x.parcial ? ' (até ' + dados.quando + ')' : '');
+    var b = document.createElement('b'); b.textContent = longo(x);
     tip.appendChild(b);
     tip.appendChild(document.createTextNode(x.n + (x.n === 1 ? ' lote vendido' : ' lotes vendidos')));
     if (x.n) { tip.appendChild(document.createElement('br')); tip.appendChild(document.createTextNode(fmtBRL(round2(x.v)) + ' em contratos')); }
@@ -1371,6 +1410,7 @@ function desenharMeses() {
   }
   svg.onpointerleave = function () { tip.hidden = true; hits.forEach(function (hh) { hh.classList.remove('on'); }); };
 }
+document.querySelectorAll('input[name="vdPer"]').forEach(function (r) { r.addEventListener('change', function () { if (VENDIDOS) desenharMeses(); }); });
 var redesenhoMeses = null;
 window.addEventListener('resize', function () {
   if (!VENDIDOS || vista !== 'vendidos') return;
