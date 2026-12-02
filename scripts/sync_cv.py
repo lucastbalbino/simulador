@@ -48,11 +48,12 @@ def numero(v):
 
 
 def lista(v):
-    if v is None:
-        return []
+    """Lista a partir do que o CV mandar. Sem tabela vigente o CV responde "tabela": false (01/12/2026)."""
     if isinstance(v, dict):
         return [v]
-    return list(v)
+    if isinstance(v, (list, tuple)):
+        return list(v)
+    return []
 
 
 def buscar(caminho):
