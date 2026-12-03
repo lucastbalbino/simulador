@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T09:58-03:00",
+ "atualizado_em": "2026-12-03T08:19-03:00",
  "lotes": [
   {
    "quadra": "Quadra 03",
@@ -227,6 +227,13 @@
   },
   {
    "quadra": "Quadra 04",
+   "lote": "23",
+   "area": 307.37,
+   "data": "2026-11-30",
+   "valor": 176390.23
+  },
+  {
+   "quadra": "Quadra 04",
    "lote": "24",
    "area": 307.65,
    "data": "2025-11-10",
@@ -399,6 +406,13 @@
    "area": 301.87,
    "data": "2024-11-11",
    "valor": 150000.0
+  },
+  {
+   "quadra": "Quadra 05",
+   "lote": "13",
+   "area": 301.87,
+   "data": "2026-11-30",
+   "valor": 174990.35
   },
   {
    "quadra": "Quadra 05",
@@ -672,6 +686,13 @@
    "area": 311.26,
    "data": "2024-10-21",
    "valor": 164967.8
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "1",
+   "area": 211.13,
+   "data": "2026-11-30",
+   "valor": 142157.78
   },
   {
    "quadra": "Quadra 07",
