@@ -458,7 +458,7 @@ input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
       </fieldset>
     </form>
 
-    <p class="foot"><strong>Simulação meramente ilustrativa, sem valor de proposta, oferta ou reserva, que não gera qualquer compromisso da VPA Urbanismo.</strong> Valores e condições sujeitos a alteração e à aprovação da empresa. Sinal sem juros, com a 1ª parcela no ato e as demais a cada 30 dias. Mensais a partir do mês seguinte à última parcela do sinal. Até 12 mensais, sem juros e sem correção. De 13 a 24 mensais, com juros e sem correção. Nesses planos não há anuais e o sinal padrão é de 10%. Acima de 24 mensais, com juros e correção pelo IPCA, e você digita a mensal ou a anual para o outro valor ser calculado. Juros pela Tabela Price, contados a partir da 1ª mensal. Os valores não incluem a correção do IPCA, ITBI ou custos de escritura.</p>
+    <p class="foot"><strong>Simulação meramente ilustrativa, sem valor de proposta, oferta ou reserva, que não gera qualquer compromisso da VPA Urbanismo.</strong> Valores e condições sujeitos a alteração e à aprovação da empresa. Sinal sem juros, com a 1ª parcela no ato e as demais a cada 30 dias. Mensais a partir do mês seguinte à última parcela do sinal. Até 12 mensais, sem juros e sem correção. De 13 a 24 mensais, com juros e sem correção. Nesses planos não há anuais e o sinal padrão é de 10%. Acima de 24 mensais, com juros e correção pelo IPCA, e você digita a mensal ou a anual para o outro valor ser calculado. Juros pela Tabela Price, contados a partir da data da venda, inclusive nos meses do sinal. Os valores não incluem a correção do IPCA, ITBI ou custos de escritura.</p>
   </div>
 
   <section class="tv" id="vTabela" hidden aria-labelledby="tvTitle">
@@ -556,12 +556,14 @@ function calc(p) {
   var sBase = Math.round((p.S / ns) * 100) / 100;
   for (k = 0; k < ns; k++) sinalParc.push(k < ns - 1 ? sBase : Math.round((p.S - sBase * (ns - 1)) * 100) / 100);
 
-  // Igual ao CV: os juros contam a partir da 1ª mensal (mês m1, no mês seguinte à última parcela do sinal),
-  // que sai sem juros, e cada parcela é contada em meses cheios de calendário a partir dela
+  // Data base de juros: a data da venda, que no simulador é o mês da proposta (decisão do Lucas em 07/12/2026).
+  // Cada mensal e cada anual é descontada pelos meses cheios de calendário entre a venda e o seu vencimento,
+  // então os meses do sinal parcelado também contam juros. A 1ª mensal vem no mês m1, seguinte à última parcela do sinal.
+  // O sinal (fixo, sem juros) e o incentivo de construção (valor cheio) ficam fora dos juros, como no CV.
   var b = ns - 1, m1 = ns;
   if (p.na > 0 && !(p.a0 > -1e9)) return fail('Informe a data da 1ª parcela anual.');
   if (p.na > 0 && p.a0 <= b) return fail(ns === 1 ? 'A 1ª anual precisa vencer a partir do mês que vem.' : 'A 1ª anual precisa vencer depois do mês da última parcela do sinal.');
-  var disc = function (tt) { return Math.pow(1 + i, -(tt - m1)); };
+  var disc = function (tt) { return Math.pow(1 + i, -tt); };
   var lastM = p.nm ? m1 + p.nm - 1 : 0, fm = 0;
   for (t = m1; t <= lastM; t++) fm += disc(t);
   var annualMonths = [], fa = 0;
@@ -819,7 +821,7 @@ var LEGAL_A = 'Esta simulação é meramente ilustrativa e tem caráter apenas i
 var LEGAL_B = 'Não inclui ITBI, custos de escritura e registro.';
 function legalText(p) {
   var juros = p.i === 0 ? 'As parcelas mensais não têm juros.'
-    : 'As parcelas ' + (p.na > 0 ? 'mensais e anuais' : 'mensais') + ' já incluem juros de ' + fmtPct(p.i, 2) + ' ao mês pela Tabela Price, contados a partir da 1ª parcela mensal.';
+    : 'As parcelas ' + (p.na > 0 ? 'mensais e anuais' : 'mensais') + ' já incluem juros de ' + fmtPct(p.i, 2) + ' ao mês pela Tabela Price, contados a partir da data da venda.';
   var correcao = p.plano === 'longo'
     ? 'As parcelas ' + (p.na > 0 ? 'mensais e anuais' : 'mensais') + ' são corrigidas pelo IPCA, e os valores desta simulação não incluem essa correção.'
     : 'As parcelas não têm correção monetária.';
@@ -1171,7 +1173,7 @@ function montarTabela() {
     'Sinal de ' + fmtPct(SINAL_TABELA, 0) + ' do valor de venda, à vista no ato e sem juros. Incentivo de construção de ' + fmtPct(INC_PCT, 0) +
       ' do valor, em parcela única em ' + INC_MES + ', dispensado ao apresentar o habite-se. As mensais quitam o restante.',
     'Até ' + CURTO_SEM_JUROS + ' mensais, sem juros. Acima de ' + CURTO_SEM_JUROS + ' mensais, juros de ' + fmtPct(JUROS, 2) +
-      ' ao mês pela Tabela Price, contados a partir da 1ª mensal. Nos planos de ' + PLANOS_TABELA[curtos] + 'x a ' + PLANOS_TABELA[PLANOS_TABELA.length - 1] +
+      ' ao mês pela Tabela Price, contados a partir da data da venda. Nos planos de ' + PLANOS_TABELA[curtos] + 'x a ' + PLANOS_TABELA[PLANOS_TABELA.length - 1] +
       'x as parcelas são só mensais. Na última coluna, ' + nAnuais + ' anuais de ' + fmtBRL(anual) + ' a cada 12 meses, a 1ª em ' + monthLabel(mesesAte(primeiraAnualPadrao())) + '.',
     'Até ' + CURTO_MAX + 'x, as parcelas não têm correção. Acima de ' + CURTO_MAX + 'x, as parcelas são corrigidas pelo IPCA, e os valores da tabela não incluem essa correção.',
     'No simulador, até ' + CURTO_MAX + ' mensais o sinal padrão é de ' + fmtPct(SINAL_PCT_CURTO, 0) + ', e acima de ' + CURTO_MAX +

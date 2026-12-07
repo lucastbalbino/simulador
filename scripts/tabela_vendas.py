@@ -5,7 +5,7 @@ Lê os lotes disponíveis de data/lotes.json (gerado pelo robô do CV) e as regr
 simulador em src/simulador.html, para que a tabela e o simulador deem os mesmos valores.
 Cada lote tem sinal de 5%, incentivo de construção de 2% em dez/29 e a mensal de cada
 plano: 12x sem juros, 24x a 220x só com mensais e 220x com 15 anuais, com juros de 0,90%
-ao mês pela Tabela Price contados a partir da 1ª mensal. Acima de 24x as parcelas têm
+ao mês pela Tabela Price contados a partir da data da venda. Acima de 24x as parcelas têm
 correção pelo IPCA, que a tabela não inclui. Os planos, o sinal da tabela e as regras vêm
 das constantes de src/simulador.html, a mesma fonte da aba "Tabela de vendas" do simulador.
 
@@ -85,23 +85,22 @@ def arred(x):
     return float(Decimal(format(x, '.15g')).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
 
-def pmt_antecipada(i, n, pv):
-    """PMT(i; n; -pv; 0; 1): a 1ª parcela vence no início e sai sem juros, como no CV."""
+def pmt_postecipada(i, n, pv):
+    """PMT(i; n; -pv; 0; 0): juros desde a venda e 1ª mensal um mês depois (sinal à vista no ato)."""
     if i == 0:
         return pv / n
-    return pv * i / ((1 + i) * (1 - (1 + i) ** -n))
+    return pv * i / (1 - (1 + i) ** -n)
 
 
 def referencia(hoje):
-    """Mês da proposta e meses entre a 1ª mensal e a 1ª anual (31/12, como no simulador).
+    """Meses entre a venda (mês da proposta) e a 1ª anual (31/12, como no simulador).
 
-    Sinal à vista no ato, 1ª mensal no mês seguinte. A 1ª anual é dezembro deste ano ou,
-    em dezembro, do ano que vem.
+    Os juros contam a partir da data da venda. Sinal à vista no ato, 1ª mensal no mês seguinte.
+    A 1ª anual é dezembro deste ano ou, em dezembro, do ano que vem.
     """
     ano_anual = hoje.year + 1 if hoje.month == 12 else hoje.year
     a0 = (ano_anual - hoje.year) * 12 + (12 - hoje.month)   # meses do mês atual até a 1ª anual
-    m1 = 1
-    return a0 - m1, f'dez/{str(ano_anual)[2:]}', MES_CURTO[(hoje.month) % 12] + '/' + str(hoje.year + (1 if hoje.month == 12 else 0))[2:]
+    return a0, f'dez/{str(ano_anual)[2:]}', MES_CURTO[(hoje.month) % 12] + '/' + str(hoje.year + (1 if hoje.month == 12 else 0))[2:]
 
 
 def montar(dados, r, hoje):
@@ -143,7 +142,7 @@ def montar(dados, r, hoje):
         ('Sem juros até (mensais)', r['sem_juros_ate'], '0', 'Definido pelo Lucas: até 12 mensais sem juros'),
         ('Valor de cada anual (R$)', r['anual'], '#,##0.00', 'Padrão do simulador'),
         ('Número de anuais', r['n_anuais'], '0', 'Padrão do simulador'),
-        ('Meses da 1ª mensal até a 1ª anual', deslocamento, '0',
+        ('Meses da venda até a 1ª anual', deslocamento, '0',
          f'Proposta em {MESES[hoje.month - 1]}: 1ª mensal em {mes_1a_mensal}, 1ª anual em {mes_anual}'),
     ]
     for k, (rot, val, fmt, origem) in enumerate(linhas, start=4):
@@ -159,7 +158,7 @@ def montar(dados, r, hoje):
     pr['C11'] = '=(1-(1+C4)^(-12*C9))/(1-(1+C4)^(-12))*(1+C4)^(-C10)'
     pr['C11'].number_format = '0.0000'
     pr['C11'].font = Font(name=ARIAL, size=10)
-    pr['D11'] = 'Fórmula: anuais a cada 12 meses, descontadas até a 1ª mensal'
+    pr['D11'] = 'Fórmula: anuais a cada 12 meses, descontadas até a data da venda'
     pr['D11'].font = Font(name=ARIAL, size=10, color=CINZA)
     cache[('Parâmetros', 'C11')] = fator_anuais
     pr.column_dimensions['A'].width = 40
@@ -260,11 +259,11 @@ def montar(dados, r, hoje):
             L = get_column_letter(k)
             ws.cell(row=lin, column=k, value=(
                 f'=ROUND(IF({L}$6<={P}$C$7,(D{lin}-E{lin}-F{lin})/{L}$6,'
-                f'PMT({P}$C$4,{L}$6,-(D{lin}-E{lin}-F{lin}),0,1)),2)'))
-            cache[('Tabela de vendas', f'{L}{lin}')] = arred(pmt_antecipada(0 if n <= r['sem_juros_ate'] else i, n, saldo))
+                f'PMT({P}$C$4,{L}$6,-(D{lin}-E{lin}-F{lin}),0,0)),2)'))
+            cache[('Tabela de vendas', f'{L}{lin}')] = arred(pmt_postecipada(0 if n <= r['sem_juros_ate'] else i, n, saldo))
         ws.cell(row=lin, column=ncol, value=(
-            f'=ROUND(PMT({P}$C$4,{ultima}$6,-(D{lin}-E{lin}-F{lin}-{P}$C$8*{P}$C$11),0,1),2)'))
-        cache[('Tabela de vendas', f'{ultima}{lin}')] = arred(pmt_antecipada(i, PLANO_ANUAIS, saldo - r['anual'] * fator_anuais))
+            f'=ROUND(PMT({P}$C$4,{ultima}$6,-(D{lin}-E{lin}-F{lin}-{P}$C$8*{P}$C$11),0,0),2)'))
+        cache[('Tabela de vendas', f'{ultima}{lin}')] = arred(pmt_postecipada(i, PLANO_ANUAIS, saldo - r['anual'] * fator_anuais))
         # estilo da linha
         fundo = PatternFill('solid', fgColor=ZEBRA) if idx % 2 else None
         topo = forte if quadra_ant is not None and q != quadra_ant else fino
@@ -287,7 +286,7 @@ def montar(dados, r, hoje):
         f'Sinal de {SINAL_TABELA:.0%} do valor de venda, à vista no ato e sem juros. Incentivo de construção de {r["inc"]:.0%} do valor, '
         f'em parcela única em {r["inc_mes"]}, dispensado ao apresentar o habite-se. As mensais quitam o restante.',
         f'Até {r["sem_juros_ate"]} mensais, sem juros. Acima de {r["sem_juros_ate"]} mensais, juros de {i * 100:.2f}% ao mês pela Tabela Price, '
-        'contados a partir da 1ª mensal. Nos planos de 24x a 220x as parcelas são só mensais. Na última coluna, '
+        'contados a partir da data da venda. Nos planos de 24x a 220x as parcelas são só mensais. Na última coluna, '
         f'{r["n_anuais"]} anuais de R$ {r["anual"]:,.2f} a cada 12 meses, a 1ª em {mes_anual}.',
         f'Até {r["curto_max"]}x, as parcelas não têm correção. Acima de {r["curto_max"]}x, as parcelas são corrigidas pelo IPCA, '
         'e os valores da tabela não incluem essa correção.',
@@ -369,7 +368,7 @@ def main():
     # Assinatura: lotes, regras e mês de referência. Igual à do arquivo atual, nada muda.
     base = json.dumps({'lotes': dados['lotes'], 'atualizado': dados.get('atualizado_em'),
                        'regras': {k: v for k, v in r.items() if not k.startswith('logo')},
-                       'mes': f'{hoje:%Y-%m}', 'versao': 3}, sort_keys=True)
+                       'mes': f'{hoje:%Y-%m}', 'versao': 4}, sort_keys=True)
     assinatura = hashlib.sha256(base.encode()).hexdigest()[:16]
     if SAIDA.exists():
         try:
