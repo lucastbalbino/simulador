@@ -1283,9 +1283,11 @@ function desenharVendidos() {
 }
 
 /* Gráfico de vendas por mês, trimestre ou ano: uma barra por período com o número de lotes,
-   pela data da venda. Segue o filtro de quadra. Por mês, vai até o último mês fechado (ou o mês
-   da leitura, se ele já tiver venda); por trimestre e por ano, até o período da leitura, que
-   aparece mais claro por estar em andamento. */
+   pela data da venda. Segue o filtro de quadra. Por mês, mostra os últimos MESES_GRAFICO meses,
+   até o último mês fechado (ou o mês da leitura, se ele já tiver venda); por trimestre e por ano,
+   todo o período até o da leitura, que aparece mais claro por estar em andamento. O número de
+   lotes fica escrito sobre todas as barras (pedido do Lucas em 07/12/2026). */
+var MESES_GRAFICO = 12;
 var MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 var MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 var PERIODOS = {
@@ -1322,6 +1324,7 @@ function vendasPorPeriodo(per) {
     if (i === undefined) return;
     lista[i].n++; if (l.valor > 0) lista[i].v += l.valor;
   });
+  if (per === 'mes') lista = lista.slice(-MESES_GRAFICO);
   return { lista: lista, quando: two(t.getDate()) + '/' + two(t.getMonth() + 1) };
 }
 function passoEixo(max) {
@@ -1338,8 +1341,8 @@ function desenharMeses() {
   var longo = function (x) { return maiuscula(nomePeriodo(x, per)) + (x.parcial ? ' (até ' + dados.quando + ')' : ''); };
   var desde = per === 'tri' ? 'o ' + nomePeriodo(lista[0], per) : nomePeriodo(lista[0], per);
   $('vdChartT').textContent = 'Vendas por ' + P.nome;
-  $('vdChartSub').textContent = 'Lotes vendidos em cada ' + P.nome + ', pela data da venda' + (q ? ', na ' + q : '') +
-    ', desde ' + desde + '. Total de ' + total + (total === 1 ? ' lote.' : ' lotes.');
+  $('vdChartSub').textContent = 'Lotes vendidos em cada ' + P.nome + (per === 'mes' ? ' nos últimos ' + lista.length + ' meses' : '') +
+    ', pela data da venda' + (q ? ', na ' + q : '') + (per === 'mes' ? '' : ', desde ' + desde) + '. Total de ' + total + (total === 1 ? ' lote.' : ' lotes.');
   var parcial = lista.filter(function (x) { return x.parcial; })[0];
   $('vdChartNote').hidden = !parcial;
   if (parcial) $('vdChartNote').textContent = 'A barra mais clara é ' + (per === 'mes' ? 'o mês' : per === 'tri' ? 'o trimestre' : 'o ano') + ' em andamento, com as vendas até ' + dados.quando + '.';
@@ -1373,9 +1376,8 @@ function desenharMeses() {
   var passos = per === 'mes' ? [1, 2, 3, 4, 6, 12] : per === 'tri' ? [1, 2, 4] : [1, 2, 5, 10];
   var cada = passos.filter(function (k) { return slot * k >= P.rotulo; })[0] || passos[passos.length - 1];
   var posCal = function (x) { return per === 'mes' ? x.m - 1 : per === 'tri' ? x.tri - 1 : x.a; };
-  // Valores sobre as barras: por mês só o maior; por trimestre e por ano, todos (são poucas barras)
-  var pico = lista.reduce(function (b, x, i) { return x.n > lista[b].n ? i : b; }, 0);
-  var rotular = function (x, i) { return x.n > 0 && (per === 'mes' ? i === pico : true); };
+  // Número de lotes sobre todas as barras, inclusive o zero dos meses sem venda
+  var rotular = function () { return true; };
   var hits = [];
   lista.forEach(function (x, i) {
     var cx = esq + slot * i + slot / 2;
