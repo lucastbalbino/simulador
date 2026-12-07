@@ -4,7 +4,7 @@
  "idtabela": 48,
  "tabela_curta": "Sweet Village Macaé 24x_",
  "idtabela_curta": 49,
- "atualizado_em": "2026-12-02T05:48-03:00",
+ "atualizado_em": "2026-12-07T18:44-03:00",
  "lotes": [
   {
    "quadra": "Quadra 01",
@@ -447,18 +447,6 @@
    "lote": "11",
    "area": 380.87,
    "valor": 207990.0
-  },
-  {
-   "quadra": "Quadra 07",
-   "lote": "12",
-   "area": 369.27,
-   "valor": 206990.0
-  },
-  {
-   "quadra": "Quadra 07",
-   "lote": "13",
-   "area": 342.05,
-   "valor": 191990.0
   },
   {
    "quadra": "Quadra 07",
