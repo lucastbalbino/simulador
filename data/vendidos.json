@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-09T17:37-03:00",
+ "atualizado_em": "2026-12-11T00:17-03:00",
  "lotes": [
   {
    "quadra": "Quadra 03",
@@ -735,6 +735,13 @@
    "area": 369.27,
    "data": "2026-12-09",
    "valor": 195532.24
+  },
+  {
+   "quadra": "Quadra 07",
+   "lote": "13",
+   "area": 342.05,
+   "data": "2026-12-10",
+   "valor": 191990.44
   },
   {
    "quadra": "Quadra 07",
